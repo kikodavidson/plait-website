@@ -16,6 +16,7 @@ import {
   Pencil,
   Plus,
   Trash2,
+  Trophy,
   Users,
   X,
 } from "lucide-react";
@@ -203,6 +204,12 @@ export default function DocsSidebar({
           label="Mood Board"
           active={view === "mood"}
           onClick={() => pickView("mood")}
+        />
+        <NavItem
+          icon={Trophy}
+          label="Case studies"
+          active={view === "case_studies"}
+          onClick={() => pickView("case_studies")}
         />
       </nav>
 
