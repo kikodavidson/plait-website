@@ -94,7 +94,7 @@ export default function PlanEditor({ plan, onDuplicate, onMetaChange }) {
 
   const addBlock = async (angleId) => {
     const created = await base44.entities.Block.create({
-      client_slug: plan.client_slug, angle_id: angleId, content_type: "HQ photo",
+      client_slug: plan.client_slug, angle_id: angleId, content_type: "Video",
       order: blocks.filter((b) => b.angle_id === angleId).length + 1, plan_status: p.status,
     });
     setBlocks((prev) => [...prev, created]);
