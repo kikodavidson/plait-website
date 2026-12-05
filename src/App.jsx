@@ -39,6 +39,7 @@ import GoToMarket from './pages/GoToMarket';
 import FunnelPlan from './pages/FunnelPlan';
 import ReportView from './pages/ReportView';
 import SwipeFileView from './pages/SwipeFileView';
+import PlanShareView from './pages/PlanShareView';
 import AdminReports from './pages/admin/Reports';
 import AttributionDashboard from './pages/attribution/Dashboard';
 import AttributionProjectPage from './pages/attribution/ProjectPage';
@@ -49,6 +50,7 @@ import { base44 } from "@/api/base44Client";
 const isPublicSharePath = (path) =>
   /^\/r\/[a-z0-9]+$/i.test(path) ||
   /^\/s\/[a-z0-9]+$/i.test(path) ||
+  /^\/p\/[a-z0-9]+$/i.test(path) ||
   path === "/partnership/gtm";
 
 const AuthenticatedApp = () => {
@@ -121,6 +123,7 @@ const AuthenticatedApp = () => {
       <Route path="/partnership/sales-funnel" element={<Navigate to="/partnership/funnel" replace />} />
       <Route path="/r/:code" element={<ReportView />} />
       <Route path="/s/:code" element={<SwipeFileView />} />
+      <Route path="/p/:code" element={<PlanShareView />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/services" element={<Services />} />

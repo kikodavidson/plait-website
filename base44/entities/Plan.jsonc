@@ -51,6 +51,10 @@
       ],
       "default": "Proposed",
       "description": "Creative strategy stage set by admin. Drives the client portal grouping: Proposed = Upcoming, In Progress = Current, Completed = Completed."
+    },
+    "share_code": {
+      "type": "string",
+      "description": "8-character code used in the public client link /p/<code>. Empty until a link is generated."
     }
   },
   "required": [

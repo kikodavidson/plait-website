@@ -3,6 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { Plus, Copy } from "lucide-react";
 import AngleCard from "./AngleCard";
+import PlanShareLink from "./PlanShareLink";
 import { MONTHS, exampleLabel } from "@/lib/planBuilder";
 // plan_status cascade runs through the shared syncPlanStatus backend function.
 
@@ -209,11 +210,14 @@ export default function PlanEditor({ plan, onDuplicate, onMetaChange }) {
               <option value="Completed">Completed</option>
             </select>
           </div>
-          {onDuplicate && (
-            <button onClick={() => onDuplicate(p)} className="ml-auto inline-flex items-center gap-2 text-sm text-white/70 hover:text-white border border-white/15 hover:border-white/30 rounded-full px-4 py-2">
-              <Copy className="w-4 h-4" /> Duplicate plan
-            </button>
-          )}
+          <div className="ml-auto flex flex-wrap items-center gap-2">
+            <PlanShareLink plan={p} onCode={(code) => setP((prev) => ({ ...prev, share_code: code }))} />
+            {onDuplicate && (
+              <button onClick={() => onDuplicate(p)} className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white border border-white/15 hover:border-white/30 rounded-full px-4 py-2">
+                <Copy className="w-4 h-4" /> Duplicate plan
+              </button>
+            )}
+          </div>
         </div>
         <div>
           <label className="text-xs font-semibold text-white/40 uppercase">Headline</label>
