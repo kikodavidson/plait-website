@@ -1,0 +1,51 @@
+{
+  "name": "SwipeFile",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Who the file is for, e.g. Ivy"
+    },
+    "code": {
+      "type": "string",
+      "description": "8-character code used in the public link /s/<code>"
+    },
+    "swipe_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "IDs of the swipes included in this file"
+    },
+    "note": {
+      "type": "string",
+      "description": "Optional intro line shown at the top of the public page"
+    }
+  },
+  "required": [
+    "name",
+    "code"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

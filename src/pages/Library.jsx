@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { Upload, ShieldAlert, LogOut, Users } from "lucide-react";
+import { Upload, ShieldAlert, LogOut, Users, Share2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import LibraryFilters from "@/components/library/LibraryFilters";
 import SwipeGrid from "@/components/library/SwipeGrid";
 import SwipeDetailPanel from "@/components/library/SwipeDetailPanel";
 import BulkIntake from "@/components/library/BulkIntake";
+import SwipeFileManager from "@/components/library/SwipeFileManager";
 import { REQUIRED_FIELDS, OPTIONAL_FIELDS, needsRequiredTags, emptyFilters, fieldValues, isEmptyValue } from "@/lib/swipeOptions";
 import { WavesShaderBackground } from "@/components/ui/waves-shader-background";
 
@@ -19,6 +20,7 @@ export default function Library() {
   const [untaggedOnly, setUntaggedOnly] = useState(false);
   const [selected, setSelected] = useState(null);
   const [mode, setMode] = useState("library");
+  const [shareOpen, setShareOpen] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -113,6 +115,9 @@ export default function Library() {
           <button onClick={() => navigate("/admin/clients")} className="inline-flex items-center gap-2 text-sm font-medium text-white/80 hover:text-white px-3 py-2 rounded-full hover:bg-white/10">
             <Users className="w-4 h-4" /> Clients
           </button>
+          <button onClick={() => setShareOpen(true)} className="inline-flex items-center gap-2 text-sm font-medium text-white/80 hover:text-white px-3 py-2 rounded-full hover:bg-white/10">
+            <Share2 className="w-4 h-4" /> Swipe files
+          </button>
           {mode === "intake" ? (
             <button onClick={() => setMode("library")} className="text-sm bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full">View library</button>
           ) : (
@@ -166,6 +171,8 @@ export default function Library() {
       {selected && (
         <SwipeDetailPanel swipe={selected} onClose={() => setSelected(null)} onUpdate={handleUpdate} onDelete={handleDelete} />
       )}
+
+      <SwipeFileManager open={shareOpen} onClose={() => setShareOpen(false)} swipes={swipes} />
     </div>
   );
 }

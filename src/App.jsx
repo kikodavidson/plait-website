@@ -38,6 +38,7 @@ import PartnershipHQ from './pages/PartnershipHQ';
 import GoToMarket from './pages/GoToMarket';
 import FunnelPlan from './pages/FunnelPlan';
 import ReportView from './pages/ReportView';
+import SwipeFileView from './pages/SwipeFileView';
 import AdminReports from './pages/admin/Reports';
 import AttributionDashboard from './pages/attribution/Dashboard';
 import AttributionProjectPage from './pages/attribution/ProjectPage';
@@ -46,7 +47,9 @@ import { base44 } from "@/api/base44Client";
 
 // Login-free share links: client reports (/r/code) and the go-to-market doc.
 const isPublicSharePath = (path) =>
-  /^\/r\/[a-z0-9]+$/i.test(path) || path === "/partnership/gtm";
+  /^\/r\/[a-z0-9]+$/i.test(path) ||
+  /^\/s\/[a-z0-9]+$/i.test(path) ||
+  path === "/partnership/gtm";
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin, isAuthenticated, user, checkUserAuth } = useAuth();
@@ -117,6 +120,7 @@ const AuthenticatedApp = () => {
       <Route path="/partnership/funnel" element={<FunnelPlan />} />
       <Route path="/partnership/sales-funnel" element={<Navigate to="/partnership/funnel" replace />} />
       <Route path="/r/:code" element={<ReportView />} />
+      <Route path="/s/:code" element={<SwipeFileView />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/services" element={<Services />} />
