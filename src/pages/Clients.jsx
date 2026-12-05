@@ -29,10 +29,16 @@ export default function Clients() {
 
   useEffect(() => {
     (async () => {
-      const me = await base44.auth.me();
-      setUser(me);
-      if (me.role === "admin") load();
-      else setLoading(false);
+      try {
+        const me = await base44.auth.me();
+        setUser(me);
+        if (me.role === "admin") await load();
+      } catch (e) {
+        console.error(e);
+        base44.auth.redirectToLogin(window.location.href);
+      } finally {
+        setLoading(false);
+      }
     })();
   }, []);
 
